@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Campus Lost & Found</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Campus L&F</div>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="listings.html" class="nav-link">Listings</a>
+      <a href="chat.html" class="nav-link">Chat</a>
+      <a href="profile.html" class="nav-link active">Profile</a>
+      <a href="#" class="nav-link" onclick="logout()" style="margin-top: auto; color: var(--danger);">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <h2>Your Profile</h2>
+      
+      <div class="card" style="max-width: 600px; margin-top: 2rem;">
+          <div class="card-body">
+              <div style="display: flex; gap: 20px; align-items: center;">
+                  <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; font-weight: bold;" id="profileInitials">
+                      U
+                  </div>
+                  <div>
+                      <h3 id="profName" style="margin-bottom: 5px;">Loading...</h3>
+                      <p id="profEmail" style="color: var(--text-light); margin-bottom: 5px;"></p>
+                      <p><strong>USN:</strong> <span id="profUsn"></span></p>
+                      <p><strong>Department:</strong> <span id="profDept"></span></p>
+                      <p><strong>Year/Semester:</strong> <span id="profYear"></span></p>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      loadProfile();
+    });
+
+    async function loadProfile() {
+        try {
+            const user = await apiCall('/auth/profile');
+            document.getElementById('profName').innerText = user.fullName;
+            document.getElementById('profEmail').innerText = user.email;
+            document.getElementById('profUsn').innerText = user.usn;
+            document.getElementById('profDept').innerText = user.department;
+            document.getElementById('profYear').innerText = user.yearSemester;
+            
+            const initials = user.fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('profileInitials').innerText = initials.substring(0, 2);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+  </script>
+</body>
+</html>
